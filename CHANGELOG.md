@@ -11,3 +11,5 @@
 - SQLite exact-operation approvals, revision checks, audit events and durable replay receipts.
 - Optional authenticated ChatGPT gateway with encrypted per-user connection settings.
 - Synthetic transport, isolation and gateway security tests; documented integration boundaries.
+
+- Gateway accepts portable HTTPS service paths; changing paths clears the destination-bound token.

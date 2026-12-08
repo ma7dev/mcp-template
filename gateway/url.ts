@@ -10,10 +10,10 @@ export function serverUrl(value: unknown): string {
     u.password ||
     u.search ||
     u.hash ||
-    u.pathname !== "/mcp"
+    !/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\/?$/.test(u.pathname)
   )
     throw Error(
-      "Use https://your-host/mcp without credentials, query parameters or a custom port.",
+      "Use a public HTTPS MCP endpoint path without credentials, query parameters or a custom port.",
     );
   if (
     !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/.test(u.hostname) ||

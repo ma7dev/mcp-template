@@ -235,3 +235,17 @@ test("Modern tool lists carry required result discrimination and cache fields; l
     assert.ok(list.tools.length > 0);
   }
 });
+
+test("Service paths are accepted and switching paths clears the saved token", async () => {
+  const {call, rows} = fixture();
+  await call("settings.update", {set:{server_url:"https://tools.example.com/anki", server_token:token}});
+  assert.ok(rows.get("owner").token_cipher);
+  const fetcher = async (url, options) => {
+    if(String(url).startsWith("https://cloudflare-dns.com/")) return Response.json(dns);
+    assert.equal(url, "https://tools.example.com/anki");
+    return Response.json({result:{content:[{type:"text",text:"{}"}]}});
+  };
+  assert.equal((await call("connection.test", {}, "owner", fetcher)).isError, false);
+  await call("settings.update", {set:{server_url:"https://tools.example.com/obsidian"}});
+  assert.equal(rows.get("owner").token_cipher, "");
+});
