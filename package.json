@@ -1,0 +1,40 @@
+{
+  "name": "mcp-template",
+  "version": "2026.12.8",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:gateway": "esbuild gateway/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/gateway/index.js",
+    "test": "npm run build && npm run check:gateway && npm run build:gateway && node --test test/*.test.mjs",
+    "check:gateway": "tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck gateway/index.ts",
+    "start": "node dist/cli.js serve"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ipaddr.js": "2.5.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  },
+  "description": "Portable TypeScript MCP starter with an optional ChatGPT gateway",
+  "license": "MIT",
+  "overrides": {
+    "esbuild": "$esbuild"
+  },
+  "bin": {
+    "example-mcp": "dist/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ma7dev/mcp-template.git"
+  }
+}

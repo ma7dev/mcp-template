@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.state/
+config.yaml
+.env*
+!.env.example
+*.sqlite*
+*.tgz

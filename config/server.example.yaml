@@ -1,0 +1,5 @@
+version: 1
+state: ../.state
+host: 127.0.0.1
+port: 18742
+writes: false
