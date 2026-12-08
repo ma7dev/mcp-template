@@ -39,12 +39,20 @@ export class Store {
     const rows = this.db
       .prepare("SELECT * FROM items WHERE key>? ORDER BY key LIMIT ?")
       .all(after, limit + 1);
-    const more = rows.length > limit;
+    const items: typeof rows = [];
+    for (const row of rows.slice(0, limit)) {
+      if (Buffer.byteLength(JSON.stringify([...items, row]), "utf8") > 130000)
+        break;
+      items.push(row);
+    }
+    if (rows.length && !items.length) throw Error("Item exceeds page budget");
     return {
-      items: rows.slice(0, limit),
-      next_cursor: more ? (rows[limit - 1] as any).key : null,
+      items,
+      next_cursor:
+        rows.length > items.length ? items[items.length - 1].key : null,
     };
   }
+
   request(actor: string, context: string, change: Change) {
     if (!this.writes) throw Error("Writes are disabled in YAML");
     if (change.action === "put" && change.value === undefined)

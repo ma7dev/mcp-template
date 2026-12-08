@@ -84,3 +84,29 @@ test("Expiry and rejection cannot mutate items", async (t) => {
   assert.throws(() => s.approve("a", "", p2.approval_id, true), /expired/);
   assert.equal(s.list().items.length, 0);
 });
+
+test("Large Unicode values paginate within the response byte budget without dropping items", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "mcp-pages-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const s = new Store(dir, true);
+  t.after(() => s.close());
+  for (let i = 0; i < 5; i++) {
+    const p = s.request("a", "", {
+      request_id: String(i),
+      key: "item" + i,
+      action: "put",
+      value: "語".repeat(16000),
+      expected_revision: null,
+    });
+    s.approve("a", "", p.approval_id, true);
+  }
+  let after = "",
+    keys = [];
+  do {
+    const page = s.list(after, 50);
+    assert.ok(Buffer.byteLength(JSON.stringify(page)) < 131072);
+    keys.push(...page.items.map((i) => i.key));
+    after = page.next_cursor;
+  } while (after);
+  assert.deepEqual(keys, ["item0", "item1", "item2", "item3", "item4"]);
+});
