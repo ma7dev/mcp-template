@@ -44,3 +44,7 @@ The example resource and its operation receipt share a SQLite transaction. Exter
 [Client compatibility](docs/CLIENTS.md) · [ChatGPT gateway](docs/GATEWAY.md) · [Security](SECURITY.md) · [Integration roadmap](docs/INTEGRATIONS.md) · [Changelog](CHANGELOG.md)
 
 Derived from [Obsidian MCP](https://github.com/ma7dev/obsidian-mcp). MIT licensed. Independent project; not endorsed by AI or source-service providers.
+
+## AI-assisted setup
+
+Use [`mcp-template-setup`](skills/mcp-template-setup/SKILL.md) when asking an agent to build or configure an integration from this starter. For example: “Read `skills/mcp-template-setup/SKILL.md` and adapt this checkout into a read-only MCP for my service.” Install the skill folder using your client's documented folder-based skill mechanism, or ask the agent to read it directly. Keep this checkout available for referenced docs. No client skill or account connection is installed automatically.

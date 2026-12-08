@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a portable setup skill for agents adapting and deploying the MCP starter.
+
 ## 2026.12.8 — 2026-12-08
 
 - Initial portable TypeScript MCP starter with HTTP and stdio.
