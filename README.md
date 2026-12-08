@@ -43,4 +43,4 @@ The example resource and its operation receipt share a SQLite transaction. Exter
 
 [Client compatibility](docs/CLIENTS.md) · [ChatGPT gateway](docs/GATEWAY.md) · [Security](SECURITY.md) · [Integration roadmap](docs/INTEGRATIONS.md) · [Changelog](CHANGELOG.md)
 
-Derived from [Obsidian MCP](https://github.com/ma7dev/obsidian-chatgpt). MIT licensed. Independent project; not endorsed by AI or source-service providers.
+Derived from [Obsidian MCP](https://github.com/ma7dev/obsidian-mcp). MIT licensed. Independent project; not endorsed by AI or source-service providers.

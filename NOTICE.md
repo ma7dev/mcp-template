@@ -1,1 +1,1 @@
-Gateway, token storage and identity helpers are derived from ma7dev/obsidian-chatgpt under its MIT license. MCP uses the official TypeScript SDK. Third-party dependencies retain their respective licenses. No account data or service credentials are included.
+Gateway, token storage and identity helpers are derived from ma7dev/obsidian-mcp under its MIT license. MCP uses the official TypeScript SDK. Third-party dependencies retain their respective licenses. No account data or service credentials are included.
